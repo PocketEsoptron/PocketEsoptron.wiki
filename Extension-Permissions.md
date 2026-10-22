@@ -53,7 +53,7 @@ Now, here is the list of all the functions provided by Genshin Overlayer that do
 
 
 ***
-Permissions list
+
 
 ## DisplayOverlay
 * DrawImage
