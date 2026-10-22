@@ -229,5 +229,25 @@ DeleteKeybind(Keys.F1)
 ```
 
 
+## `DefineExtensionSetting`
+
+Creates a setting that users can configure for your extension.  These persist between program executions, and also a very simple way to store **small** amounts of data, if you can't create a file internally (for some reason???), but you very likely won't need to (and shouldn't) store data in them, it's still a option (if you insist??????? idk bro 😭 ). 
+
+**Parameters**:
+* `id` - A unique identifier for the setting within the extension
+* `label` - The text displayed for the setting
+* `type` - The setting type: `"bool"`, `"int"`, `"float"`, or `"string"`
+* `defaultValue` - The initial value of the setting
+* `min` - Optional minimum value for numeric settings
+* `max` - Optional maximum value for numeric settings
+
+**Returns**:
+* Nothing.
+
+**Usage**:
+```lua
+DefineExtensionSetting("enabled", "Enable feature", "bool", true)
+DefineExtensionSetting("opacity", "Opacity", "float", 1.0, 0.0, 1.0)
+```
 
 
