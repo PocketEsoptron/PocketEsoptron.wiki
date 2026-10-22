@@ -231,7 +231,7 @@ DeleteKeybind(Keys.F1)
 
 ## `DefineExtensionSetting`
 
-Creates a setting that users can configure for your extension.  These persist between program executions, and also a very simple way to store **small** amounts of data, if you can't create a file internally (for some reason???), but you very likely won't need to (and shouldn't) store data in them, it's still a option (if you insist??????? idk bro 😭 ). 
+Creates a setting that users can configure for your extension.  These persist between program executions, and also a very simple way to store **VERY small** amounts of data, if you can't create a file internally (for some reason???), but you very likely won't need to (and shouldn't) store data in them, it's still a option (if you insist??????? idk bro 😭 ). 
 
 **Parameters**:
 * `id` - A unique identifier for the setting within the extension
