@@ -251,3 +251,131 @@ DefineExtensionSetting("opacity", "Opacity", "float", 1.0, 0.0, 1.0)
 ```
 
 
+## `GetSetting`
+
+Gets the current value of an extension setting.
+
+**Parameters**:
+* `id` - The ID of the setting
+
+**Returns**:
+* The current setting value, or `nil` if the setting does not exist.
+
+**Usage**:
+```lua
+local enabled = GetSetting("enabled")
+```
+
+
+## `LoadTexture`
+
+Loads an image file as a texture.
+
+**Parameters**:
+* `path` - The path to the image file. Relative paths are resolved from the extension's folder.
+
+**Returns**:
+* `textureID` - The texture ID
+* `width` - The image width in pixels
+* `height` - The image height in pixels
+
+**Usage**:
+```lua
+local textureID, width, height = LoadTexture("icon.png")
+ImGUI_Image(textureID, width, height)
+```
+
+
+## `GetItemIcon`
+
+Gets the icon texture for a Genshin Impact item.
+
+**Parameters**:
+* `itemId` - The ID of the item
+
+**Returns**:
+* The texture ID of the item's icon.
+
+**Usage**:
+```lua
+local icon = GetItemIcon(1001)
+```
+
+## `GetItemIconById`
+
+Gets item position data by ID in the current implementation. Despite the function's name, this function is registered to `GetItemPositions`, not an icon lookup.
+
+**Parameters**:
+* `itemId` - The ID used to find the item's position data
+* `state` - The state argument passed to the underlying function
+
+**Returns**:
+* The parsed position data as a Lua value, or `nil` if the data cannot be loaded.
+
+**Usage**:
+```lua
+local positions = GetItemIconById(3)
+```
+
+
+## `CompareImages`
+
+Compares two texture images and returns a similarity score.
+
+**Parameters**:
+* `textureID1` - The texture ID of the first image
+* `textureID2` - The texture ID of the second image
+* `accuracy` - The comparison accuracy setting.  It is a number between 0 & 5, with 0 being the most accurate and 5 being the least accurate.  It is very highly recommend to test and figure out which one you need, as this is a very expensive operation. 
+
+**Returns**:
+* A similarity score between `0` and `1`, where higher values indicate more similar images.
+
+**Usage**:
+```lua
+local similarity = CompareImages(texture1, texture2, 0)
+```
+
+
+## `GetMapView`
+
+Gets information about the currently visible map view.
+
+**Parameters**:
+* None.
+
+**Returns**:
+* `nil` if the map is not visible. Otherwise, a table containing:
+  * `mapId` - The map ID
+  * `groupId` - The map group ID
+  * `floorId` - The current floor ID
+  * `lat`, `lng` - The map coordinates at the view's center
+  * `unitsPerPixel` - The map scale
+  * `centerX`, `centerY` - The view center in overlay pixels
+  * `left`, `top`, `right`, `bottom` - The view bounds in overlay pixels
+  * `moving` - Whether the map is moving
+
+**Usage**:
+```lua
+local map = GetMapView()
+
+if map then
+    ImGUI_Text("Current map: " .. tostring(map.mapId))
+end
+```
+
+## `FollowMapWhileMoving`
+
+Enables map-following behavior while the map is moving. This function must be called repeatedly from the extension's update function to maintain the behavior.
+
+**Parameters**:
+* None.
+
+**Returns**:
+* Nothing.
+
+**Usage**:
+```lua
+function Update()
+    FollowMapWhileMoving()
+end
+```
