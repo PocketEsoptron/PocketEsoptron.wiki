@@ -41,8 +41,8 @@ Now, here is the list of all the functions provided by Genshin Overlayer that do
 * GetMapGrid
 * GetMapTile
 * GetMapFloor
-* PushClipRect
-* PopClipRect
+* PushClipRect  (Effectively useless without DisplayOverlay permission)
+* PopClipRect  (Effectively useless without DisplayOverlay permission)
 * JSON_Encode
 * JSON_Decode
 * SetInterval
