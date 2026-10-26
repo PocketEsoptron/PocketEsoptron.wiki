@@ -379,3 +379,43 @@ function Update()
     FollowMapWhileMoving()
 end
 ```
+
+## `GetPlayerPosition`
+
+Gets the player's current position on the map, detected from the game's minimap. The minimap is only monitored while this function is being called, so initial calls may return `found = false` while detection starts. If `found` is `false`, the coordinates represent the player's last known position, and `age` indicates how many seconds ago they were detected.
+
+**Parameters**:
+* None.
+
+**Returns**:
+* A table containing the following fields:
+  * `found` - Whether the player is currently detected at the reported position.
+  * `state` - The detection state. Can be `"none"`, `"near"`, `"searching"`, `"nowhere"`, or `"domain"`, indicating why the player is not currently detected.
+  * `age` - How many seconds ago the player was last detected.
+  * `mapId` - The map ID, or `0` if the player has never been detected.
+  * `groupId` - The map group ID.
+  * `floorId` - The floor ID.
+  * `lat` - The player's latitude on the map.
+  * `lng` - The player's longitude on the map.
+  * `unitsPerPixel` - The number of map units represented by one pixel at the current minimap zoom level.
+  * `left` - The left edge of the minimap's bounding square, relative to the overlay window.
+  * `top` - The top edge of the minimap's bounding square, relative to the overlay window.
+  * `right` - The right edge of the minimap's bounding square, relative to the overlay window.
+  * `bottom` - The bottom edge of the minimap's bounding square, relative to the overlay window.
+  * `centerX` - The horizontal center of the minimap's bounding square, relative to the overlay window.
+  * `centerY` - The vertical center of the minimap's bounding square, relative to the overlay window.
+  * `radius` - The radius of the minimap's bounding circle, in pixels.
+
+**Usage**:
+```lua
+local position = GetPlayerPosition()
+
+if position.found then
+    ImGUI_Text("Player position: " .. position.lat .. ", " .. position.lng)
+else
+    ImGUI_Text("Player not currently detected: " .. position.state)
+end
+
+ImGUI_Text("Map ID: " .. position.mapId)
+ImGUI_Text("Last seen: " .. position.age .. " seconds ago")
+```
