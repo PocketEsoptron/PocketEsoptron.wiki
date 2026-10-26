@@ -419,3 +419,378 @@ end
 ImGUI_Text("Map ID: " .. position.mapId)
 ImGUI_Text("Last seen: " .. position.age .. " seconds ago")
 ```
+
+## `GetMapGrid`
+
+Gets grid information for a map.
+
+**Parameters**:
+* `mapId` - The ID of the map
+
+**Returns**:
+* `nil` if the map grid is unavailable. Otherwise, a table containing:
+  * `cols` - Number of columns
+  * `rows` - Number of rows
+  * `tileSize` - Size of each tile
+  * `originX`, `originY` - Grid origin coordinates
+
+**Usage**:
+```lua
+local grid = GetMapGrid(2)
+
+if grid then
+    ImGUI_Text("Columns: " .. tostring(grid.cols))
+end
+```
+
+## `GetMapTile`
+
+Gets the texture for a specific map tile.
+
+**Parameters**:
+* `mapId` - The ID of the map
+* `x` - The tile's X coordinate
+* `y` - The tile's Y coordinate
+* `size` - The requested tile size
+
+**Returns**:
+* The tile texture ID.
+
+**Usage**:
+```lua
+local tile = GetMapTile(2, 0, 0, 256)
+```
+
+
+
+
+## `GetMapFloor`
+
+Gets floor information and its texture for a map group and floor.
+
+**Parameters**:
+* `groupId` - The map group ID
+* `floorId` - The floor ID
+
+**Returns**:
+* `nil` if the floor is unavailable. Otherwise, a table containing:
+  * `texture` - The floor texture ID
+  * `left`, `top`, `right`, `bottom` - The floor bounds
+
+**Usage**:
+```lua
+local floor = GetMapFloor(1, 0)
+
+if floor then
+    ImGUI_Text("Floor texture: " .. tostring(floor.texture))
+end
+```
+
+
+## `DrawImage`
+
+Draws a texture on the overlay's background draw list.
+
+**Parameters**:
+* `textureID` - The texture ID to draw
+* `x0`, `y0` - The top-left coordinates
+* `x1`, `y1` - The bottom-right coordinates
+* `alpha` - Optional opacity from `0.0` to `1.0`. Defaults to `1.0`.
+
+**Returns**:
+* Nothing.
+
+**Usage**:
+```lua
+DrawImage(textureID, 100, 100, 200, 200, 1.0)
+```
+
+## `DrawText`
+
+Draws text directly on the overlay's background draw list.
+
+**Parameters**:
+* `text` - The text to draw
+* `x`, `y` - The screen coordinates
+* `size` - Optional font size
+* `color` - Optional color in `0xRRGGBBAA` format. Defaults to white.
+
+**Returns**:
+* Nothing.
+
+**Usage**:
+```lua
+DrawText("Hello, world!", 100, 100, 24, 0xFFFFFFFF)
+```
+
+## `PushClipRect`
+
+Restricts subsequent background drawing to a rectangular region.
+
+**Parameters**:
+* `x0`, `y0` - The top-left coordinates
+* `x1`, `y1` - The bottom-right coordinates
+
+**Returns**:
+* Nothing.
+
+**Usage**:
+```lua
+PushClipRect(100, 100, 300, 300)
+DrawImage(textureID, 50, 50, 350, 350)
+PopClipRect()
+```
+
+
+## `PopClipRect`
+
+Removes the most recently pushed clipping rectangle.
+
+**Parameters**:
+* None.
+
+**Returns**:
+* Nothing.
+
+**Usage**:
+```lua
+PopClipRect()
+```
+
+
+## `Net_Get`
+
+Sends an HTTP GET request. 
+
+**Parameters**:
+* `url` - The URL to request
+* `hoyolab` - Optional boolean indicating whether to use the HoYoLAB request settings
+
+**Returns**:
+* A table containing `status` and `body` if the request succeeds, or `nil` if it fails.
+
+**Usage**:
+```lua
+local response = Net_Get("https://example.com")
+
+if response then
+    ImGUI_Text(tostring(response.status))
+    ImGUI_Text(response.body)
+end
+```
+
+
+## `Net_Post`
+
+Sends an HTTP POST request.
+
+**Parameters**:
+* `url` - The URL to request
+* `body` - The request body
+* `hoyolab` - Optional boolean indicating whether to use the HoYoLAB request settings
+
+**Returns**:
+* A table containing `status` and `body` if the request succeeds, or `nil` if it fails.
+
+**Usage**:
+```lua
+local response = Net_Post("https://example.com", '{"hello":"world"}')
+```
+
+
+## `JSON_Encode`
+
+Converts a Lua value into a JSON string.
+
+**Parameters**:
+* `value` - The Lua value to encode
+
+**Returns**:
+* A JSON string, or `nil` if encoding fails.
+
+**Usage**:
+```lua
+local json = JSON_Encode({name = "Traveler", companion = "Paimon", AR = 67})
+```
+
+
+## `JSON_Decode`
+
+Parses a JSON string into a Lua value.
+
+**Parameters**:
+* `json` - The JSON string to parse
+
+**Returns**:
+* The decoded Lua value, or `nil` if parsing fails.
+
+**Usage**:
+```lua
+local data = JSON_Decode('{name = "Traveler", companion = "Paimon", AR = 67}')
+
+if data then
+    ImGUI_Text(data.name)
+end
+```
+
+
+## `ReadFile`
+
+Reads the contents of a file.
+
+**Parameters**:
+* `path` - The file path. Relative paths are resolved from the extension's folder.
+
+**Returns**:
+* The file contents as a string
+* Throws an error if the file cannot be opened or access is denied.
+
+**Usage**:
+```lua
+local contents = ReadFile("data.txt")
+```
+
+## `WriteFile`
+
+Writes text to a file, replacing its existing contents.  By default, writes to the extension directory.
+
+**Parameters**:
+* `path` - The file path
+* `contents` - The text to write
+
+**Returns**:
+* `true` on success
+* Throws an error if writing fails or permission is denied.
+
+**Usage**:
+```lua
+WriteFile("data.txt", "Hello!")
+```
+
+
+
+## `AppendFile`
+
+Adds text to the end of a file.
+
+**Parameters**:
+* `path` - The file path
+* `contents` - The text to append
+
+**Returns**:
+* `true` on success
+* Throws an error if writing fails or permission is denied.
+
+**Usage**:
+```lua
+AppendFile("log.txt", "New log entry: Mitya had an idea\n")
+```
+
+
+## `FileExists`
+
+Checks whether a file exists.
+
+**Parameters**:
+* `path` - The file path
+
+**Returns**:
+* `true` if the path exists and is a regular file, otherwise `false`.
+
+**Usage**:
+```lua
+if FileExists("data.txt") then
+    ImGUI_Text("shucks!")
+end
+```
+
+
+## `ListDirectory`
+
+Gets the names of entries in a directory.
+
+**Parameters**:
+* `path` - The directory path
+
+**Returns**:
+* A Lua array containing the entry names. Returns an empty array if the directory does not exist or is not a directory.
+
+**Usage**:
+```lua
+local files = ListDirectory("data")
+for _, name in ipairs(files) do
+-- lmao most useless application of ListDirectory but serves as an example
+    ImGUI_Text(name)
+end
+```
+
+
+## `SetInterval`
+
+Schedules a function to run repeatedly at a specified interval.  Only runs under the Lua instance for the extension, don't get any funny ideas!
+
+**Parameters**:
+* `callback` - The function to call
+* `milliseconds` - The interval between calls, in milliseconds. Must be positive.
+
+**Returns**:
+* A timer ID, or `0` if the interval could not be created.
+
+**Usage**:
+```lua
+local timer = SetInterval(function()
+    ImGUI_Text("Timer tick!")
+end, 1000)
+```
+
+
+## `ClearInterval`
+
+Stops a previously scheduled interval owned by the current extension.
+
+**Parameters**:
+* `timerId` - The ID returned by `SetInterval`
+
+**Returns**:
+* Nothing.
+
+**Usage**:
+```lua
+ClearInterval(timer)
+```
+
+
+
+## `GetOSTimeMS`
+
+Gets the current system time in milliseconds since the Unix epoch.  Don't use this for executing things on cycle, SetInterval is **literally right here**
+
+**Parameters**:
+* None.
+
+**Returns**:
+* The current timestamp in milliseconds.
+
+**Usage**:
+```lua
+local timestamp = GetOSTimeMS()
+```
+
+
+
+## `GetMousePosition`
+
+Gets the current mouse cursor position on the screen.
+
+**Parameters**:
+* None.
+
+**Returns**:
+* `x` - The horizontal screen coordinate
+* `y` - The vertical screen coordinate
+
+**Usage**:
+```lua
+local x, y = GetMousePosition()
+ImGUI_Text("Mouse: " .. x .. ", " .. y)
+```
