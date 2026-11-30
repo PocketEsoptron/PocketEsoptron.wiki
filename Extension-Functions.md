@@ -173,25 +173,6 @@ ImGUI_Separator()
 ImGUI_Text("Section Two")
 ```
 
-
-## `IsProgramHidden`
-
-Checks whether the overlay interface is currently hidden.
-
-**Parameters**:
-* None.
-
-**Returns**:
-* `true` if the overlay is hidden, otherwise `false`.
-
-**Usage**:
-```lua
-if IsProgramHidden() then
-    return
-end
-```
-
-
 ## `RegisterKeybind`
 
 Registers a keyboard shortcut that calls a function when pressed.
@@ -300,23 +281,6 @@ Gets the icon texture for a Genshin Impact item.
 ```lua
 local icon = GetItemIcon(1001)
 ```
-
-## `GetItemIconById`
-
-Gets item position data by ID in the current implementation. Despite the function's name, this function is registered to `GetItemPositions`, not an icon lookup.
-
-**Parameters**:
-* `itemId` - The ID used to find the item's position data
-* `state` - The state argument passed to the underlying function
-
-**Returns**:
-* The parsed position data as a Lua value, or `nil` if the data cannot be loaded.
-
-**Usage**:
-```lua
-local positions = GetItemIconById(3)
-```
-
 
 ## `CompareImages`
 
@@ -794,3 +758,4 @@ Gets the current mouse cursor position on the screen.
 local x, y = GetMousePosition()
 ImGUI_Text("Mouse: " .. x .. ", " .. y)
 ```
+
