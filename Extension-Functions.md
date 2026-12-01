@@ -2,11 +2,11 @@ This is a list of all the functions that Genshin Overlayer exposes to extensions
 
 
 ## `ImGUI_Text`
-Displays text.  Just a simple text element.  The second parameter allows you to set the look of the text.
+Displays text.  Just a simple text element. 
 
 **Parameters**:
 * `text` - The text to display within the element
-* `look` - (Optional) The look of the text.  Full list here [text](url)
+* `style` - (Optional) The look of the text.  Comprehensive information here: [GUI styling](https://github.com/PocketEsoptron/PocketEsoptron/wiki/Extension-Formatting-and-Design#the-style-parameter)
 
 **Returns**:
 * Nothing.
@@ -24,6 +24,7 @@ Displays a button that calls a function when clicked.
 **Parameters**:
 * `label` - The text displayed on the button
 * `callback` - The function to call when the button is clicked
+* `style` - (Optional) The look of the text.  Comprehensive information here: [GUI styling](https://github.com/PocketEsoptron/PocketEsoptron/wiki/Extension-Formatting-and-Design#the-style-parameter)
 
 **Returns**:
 * Nothing.
@@ -33,6 +34,8 @@ Displays a button that calls a function when clicked.
 ImGUI_Button("Click Me", function()
     ImGUI_Text("Button clicked!")
 end)
+
+ImGUI_Button("Sync", function() startSync() end, { look = "main", busy = syncing and "Syncing..." })
 ```
 
 ## `ImGUI_Image`
@@ -40,9 +43,10 @@ end)
 Displays an image in the interface.
 
 **Parameters**:
-* `textureID` - The texture ID of the image to display
+* `textureID` or `url` - The texture ID of the image to display, OR a URL string.  URLs will fail unless the extension has been granted Network Access.
 * `width` - The width of the image
 * `height` - The height of the image
+* `style` - (Optional) This one is different from most, instead of styling the only options are `onClick`.  Example: `{onClick=function()end}`  Comprehensive information here: [GUI styling](https://github.com/PocketEsoptron/PocketEsoptron/wiki/Extension-Formatting-and-Design#the-style-parameter)
 
 **Returns**:
 * Nothing.
@@ -51,6 +55,8 @@ Displays an image in the interface.
 ```lua
 local textureID, width, height = LoadTexture("icon.png")
 ImGUI_Image(textureID, width, height)
+
+ImGUI_Image("https://example.com/pic.png", 128, 128, { onClick = function() print("clicked") end })
 ```
 
 ## `ImGUI_Checkbox`
@@ -114,6 +120,7 @@ Displays a text input field.
 **Parameters**:
 * `label` - The text displayed next to the input field
 * `value` - The current text
+* `style` - (Optional) The look of the element.  This one currently does not have information on it. Comprehensive information here: [GUI styling](https://github.com/PocketEsoptron/PocketEsoptron/wiki/Extension-Formatting-and-Design#the-style-parameter)
 
 **Returns**:
 * The updated string.
@@ -121,6 +128,10 @@ Displays a text input field.
 **Usage**:
 ```lua
 username = ImGUI_InputText("Username", username)
+
+local text, how = ImGUI_InputText("Name", name, { hint = "Type here", confirm = true })
+name = text
+if how == "enter" then save(name) end
 ```
 
 ## `ImGUI_SameLine`
