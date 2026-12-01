@@ -2,10 +2,11 @@ This is a list of all the functions that Genshin Overlayer exposes to extensions
 
 
 ## `ImGUI_Text`
-Displays text.  Just a simple text element, not too much to note here.
+Displays text.  Just a simple text element.  The second parameter allows you to set the look of the text.
 
 **Parameters**:
 * `text` - The text to display within the element
+* `look` - (Optional) The look of the text.  Full list here [text](url)
 
 **Returns**:
 * Nothing.
